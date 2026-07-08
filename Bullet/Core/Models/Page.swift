@@ -4,21 +4,26 @@ import SwiftData
 
 @Model
 class Page {
-    @Attribute(.unique) var id: UUID
-    
-    var title: String
+    var id: UUID = UUID()
+
+    var title: String = "Untitled"
     var icon: String?
-    var creationDate: Date
-    var lastEditedDate: Date
-    
+    var creationDate: Date = Date.now
+    var lastEditedDate: Date = Date.now
+
     var parent: Page?
-    
+
     @Relationship(deleteRule: .cascade, inverse: \Page.parent)
     var children: [Page]? = []
-    
+
     @Relationship(deleteRule: .cascade, inverse: \Block.page)
-    var blocks: [Block] = []
-    
+    var blocksStorage: [Block]? = []
+
+    var blocks: [Block] {
+        get { blocksStorage ?? [] }
+        set { blocksStorage = newValue }
+    }
+
     init(title: String = "Untitled", parent: Page? = nil) {
         self.id = UUID()
         self.title = title

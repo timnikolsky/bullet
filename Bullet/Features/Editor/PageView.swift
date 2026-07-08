@@ -284,8 +284,7 @@ struct PageView: View {
   }
 
   private func splitBlock(after block: Block, withText: String) {
-    // Use Int to avoid UInt8 overflow or math errors
-    let newIndex = Int(block.order) + 1
+    let newIndex = block.order + 1
 
     // 1. Shift existing blocks down
     // Use a local variable to ensure we are looking at all blocks
@@ -299,7 +298,7 @@ struct PageView: View {
     // Ensure the properties dictionary is initialized with the trailing text
     let newBlock = Block(
       page: page,
-      order: UInt8(newIndex),
+      order: newIndex,
       properties: ["text": withText]
     )
 
@@ -329,7 +328,7 @@ struct PageView: View {
   }
 
   private func createNewBlockAtEnd() {
-    let newBlock = Block(page: page, order: UInt8(sortedBlocks.count), properties: ["text": ""])
+    let newBlock = Block(page: page, order: sortedBlocks.count, properties: ["text": ""])
     modelContext.insert(newBlock)
     blockSelections[newBlock.id] = caretSelection(atStartOf: newBlock.text)
     pendingFocusBlockId = newBlock.id

@@ -8,20 +8,20 @@ enum BlockType: String, Codable, CaseIterable {
 
 @Model
 class Block {
-    var id: UUID
-    
-    var type: BlockType
+    var id: UUID = UUID()
+
+    var type: BlockType = BlockType.paragraph
     var properties: [String: String] = [:]
-    
-    var page: Page
-    
+
+    var page: Page?
+
     var parent: Block?
     @Relationship(deleteRule: .cascade, inverse: \Block.parent)
-    var children: [Block] = []
-    
-    var order: UInt8
-    
-    init(page: Page, type: BlockType = .paragraph, order: UInt8 = 0, properties: [String: String], parent: Block? = nil, children: [Block] = []) {
+    var children: [Block]? = []
+
+    var order: Int = 0
+
+    init(page: Page?, type: BlockType = .paragraph, order: Int = 0, properties: [String: String], parent: Block? = nil, children: [Block] = []) {
         self.id = UUID()
         self.type = type
         self.properties = properties
