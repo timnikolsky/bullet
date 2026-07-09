@@ -2,6 +2,7 @@ import SwiftUI
 
 struct PageIcon: View {
     var icon: String?
+    var iconType: IconType?
     
     var body: some View {
         ZStack {
